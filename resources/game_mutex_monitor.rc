@@ -1,0 +1,8 @@
+/* Resource description for the monitor executable.
+ *
+ * Paths are resolved by windres from the crate root (the build script's working
+ * directory), which is why the manifest is spelled out relative to it.
+ */
+#define RT_MANIFEST 24
+
+1 RT_MANIFEST "resources/game_mutex_monitor.manifest"
