@@ -18,10 +18,10 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use game_mutex_monitor::config::match_game;
-use game_mutex_monitor::identity::ProcessIdentity;
-use game_mutex_monitor::process::monitor::{PollingProcessSource, query_identity};
-use game_mutex_monitor::process::{ProcessEvent, ProcessEventSource, ProcessSnapshot};
+use another_wot_multistart::config::match_game;
+use another_wot_multistart::identity::ProcessIdentity;
+use another_wot_multistart::process::monitor::{PollingProcessSource, query_identity};
+use another_wot_multistart::process::{ProcessEvent, ProcessEventSource, ProcessSnapshot};
 
 const TICK_PAUSE: Duration = Duration::from_millis(120);
 const WAIT_BUDGET: Duration = Duration::from_secs(10);
@@ -39,7 +39,7 @@ struct FakeGame {
 
 impl FakeGame {
     fn spawn() -> Self {
-        let source = Path::new(env!("CARGO_BIN_EXE_game_mutex_monitor"));
+        let source = Path::new(env!("CARGO_BIN_EXE_another_wot_multistart"));
         let seq = HELPER_SEQ.fetch_add(1, Ordering::Relaxed);
         let dir = std::env::temp_dir().join(format!(
             "game-mutex-monitor-test-{}-{seq}",

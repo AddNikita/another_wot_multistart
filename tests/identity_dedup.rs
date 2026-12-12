@@ -1,6 +1,6 @@
 //! Instance-identity de-duplication: one instance must yield exactly one event.
 
-use game_mutex_monitor::identity::{ProcessIdentity, SeenSet, StartTime};
+use another_wot_multistart::identity::{ProcessIdentity, SeenSet, StartTime};
 
 fn instance(pid: u32, ticks: u64) -> ProcessIdentity {
     ProcessIdentity {

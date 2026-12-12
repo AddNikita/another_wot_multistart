@@ -2,20 +2,48 @@
 
 use std::ffi::OsStr;
 
-use game_mutex_monitor::config::match_game;
+use another_wot_multistart::config::match_game;
 
 #[test]
 fn world_of_tanks_matches_regardless_of_case() {
     let game = match_game(OsStr::new("worldoftanks.EXE")).expect("WorldOfTanks.exe must match");
     assert_eq!(game.process_name, "WorldOfTanks.exe");
-    assert_eq!(game.mutant_pattern, "wgc_game_mtx");
+    assert!(game.mutant_patterns.contains(&"wgc_game_mtx"));
 }
 
 #[test]
 fn tanki_matches_exact_name() {
     let game = match_game(OsStr::new("Tanki.exe")).expect("Tanki.exe must match");
     assert_eq!(game.process_name, "Tanki.exe");
-    assert_eq!(game.mutant_pattern, "lgc_game_mtx");
+    assert!(game.mutant_patterns.contains(&"lgc_game_mtx"));
+}
+
+#[test]
+fn each_game_also_tracks_its_running_games_mutex() {
+    let world_of_tanks = match_game(OsStr::new("WorldOfTanks.exe")).expect("configured");
+    let tanki = match_game(OsStr::new("Tanki.exe")).expect("configured");
+
+    assert!(
+        world_of_tanks
+            .mutant_patterns
+            .contains(&"wgc_running_games_mtx")
+    );
+    assert!(tanki.mutant_patterns.contains(&"lgc_running_games_mtx"));
+}
+
+#[test]
+fn patterns_do_not_leak_between_clients() {
+    // `wgc_*` belongs to World of Tanks and `lgc_*` to Tanki; a mixed list would close the
+    // wrong client's lock if both were ever running.
+    let world_of_tanks = match_game(OsStr::new("WorldOfTanks.exe")).expect("configured");
+    let tanki = match_game(OsStr::new("Tanki.exe")).expect("configured");
+
+    for pattern in world_of_tanks.mutant_patterns {
+        assert!(pattern.starts_with("wgc_"), "unexpected pattern {pattern}");
+    }
+    for pattern in tanki.mutant_patterns {
+        assert!(pattern.starts_with("lgc_"), "unexpected pattern {pattern}");
+    }
 }
 
 #[test]
@@ -70,7 +98,9 @@ fn exactly_two_games_are_configured_with_distinct_patterns() {
     let world_of_tanks = match_game(OsStr::new("WorldOfTanks.exe")).expect("configured");
     let tanki = match_game(OsStr::new("Tanki.exe")).expect("configured");
 
-    assert_ne!(world_of_tanks.mutant_pattern, tanki.mutant_pattern);
+    assert!(!world_of_tanks.mutant_patterns.is_empty());
+    assert!(!tanki.mutant_patterns.is_empty());
+    assert!(!world_of_tanks.mutant_patterns.contains(&"lgc_game_mtx"));
     assert_eq!(world_of_tanks.delay, tanki.delay);
     assert!(!world_of_tanks.delay.is_zero());
 }

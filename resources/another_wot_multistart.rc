@@ -5,4 +5,4 @@
  */
 #define RT_MANIFEST 24
 
-1 RT_MANIFEST "resources/game_mutex_monitor.manifest"
+1 RT_MANIFEST "resources/another_wot_multistart.manifest"

@@ -1,2 +1,7 @@
-[target.x86_64-pc-windows-gnu]
-runner = "wine"
+# Запуск windows-тестов под Wine только по явному запросу:
+# WINEPREFIX=$HOME/.wineprefix-gmm cargo test --target x86_64-pc-windows-gnu \
+#   --config 'target.x86_64-pc-windows-gnu.runner="wine"'
+
+# Постоянного `runner` здесь нет намеренно (ADR 0007, п. 5): иначе `cargo test` незаметно
+# запускал бы windows-тесты через эмулятор и скрывал случаи, когда windows-цель не собрана.
+# `cargo test` без `--target` собирает и проверяет платформо-независимую логику на хосте.

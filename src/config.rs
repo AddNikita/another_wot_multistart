@@ -6,7 +6,12 @@ use std::time::Duration;
 /// One tracked game client.
 pub struct GameConfig {
     pub process_name: &'static str,
-    pub mutant_pattern: &'static str,
+    /// Every object name fragment that guards this client's single-instance lock.
+    ///
+    /// The client uses more than one: the game mutex and a separate "running games" mutex.
+    /// All of them are checked in a single handle-table pass, because the snapshot is the
+    /// expensive part and matching a second fragment against an already-read name is free.
+    pub mutant_patterns: &'static [&'static str],
     pub delay: Duration,
 }
 
@@ -14,12 +19,12 @@ pub struct GameConfig {
 pub const GAMES: &[GameConfig] = &[
     GameConfig {
         process_name: "WorldOfTanks.exe",
-        mutant_pattern: "wgc_game_mtx",
+        mutant_patterns: &["wgc_game_mtx", "wgc_running_games_mtx"],
         delay: Duration::from_millis(1500),
     },
     GameConfig {
         process_name: "Tanki.exe",
-        mutant_pattern: "lgc_game_mtx",
+        mutant_patterns: &["lgc_game_mtx", "lgc_running_games_mtx"],
         delay: Duration::from_millis(1500),
     },
 ];
@@ -68,7 +73,14 @@ mod tests {
                 "{} has zero delay",
                 game.process_name
             );
-            assert!(!game.mutant_pattern.is_empty());
+            assert!(!game.mutant_patterns.is_empty());
+            for pattern in game.mutant_patterns {
+                assert!(
+                    !pattern.is_empty(),
+                    "{} has an empty pattern",
+                    game.process_name
+                );
+            }
         }
     }
 

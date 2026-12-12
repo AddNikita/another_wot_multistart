@@ -7,4 +7,6 @@ pub mod config;
 pub mod error;
 pub mod identity;
 pub mod logger;
+pub mod object;
 pub mod process;
+pub mod security;

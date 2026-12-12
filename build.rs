@@ -12,12 +12,12 @@
 //! failures are fatal (`manifest_required`).
 
 fn main() {
-    println!("cargo:rerun-if-changed=resources/game_mutex_monitor.rc");
-    println!("cargo:rerun-if-changed=resources/game_mutex_monitor.manifest");
+    println!("cargo:rerun-if-changed=resources/another_wot_multistart.rc");
+    println!("cargo:rerun-if-changed=resources/another_wot_multistart.manifest");
 
     // On a non-Windows host this resolves `x86_64-w64-mingw32-windres` from `PATH` for the
     // `*-windows-gnu` target and is a no-op for host builds (see embed-resource docs).
-    embed_resource::compile("resources/game_mutex_monitor.rc", embed_resource::NONE)
+    embed_resource::compile("resources/another_wot_multistart.rc", embed_resource::NONE)
         .manifest_required()
         .unwrap_or_else(|err| panic!("embedding the application manifest failed: {err}"));
 }
