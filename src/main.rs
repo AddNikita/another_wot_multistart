@@ -110,8 +110,11 @@ enum Command {
 }
 
 /// Short usage text; `--help` and the "unknown argument" path both end here.
+///
+/// Pure ASCII on purpose: this text goes to whatever console the user has, and a non-ASCII
+/// character would render as mojibake under a code page that is not UTF-8.
 const USAGE: &str = "\
-another_wot_multistart — lifts the second-client lock of World of Tanks / Tanki
+another_wot_multistart - lifts the second-client lock of World of Tanks / Tanki
 
 Usage: another_wot_multistart [--debug]
 
@@ -630,6 +633,10 @@ fn attach_console() -> Console {
     }
 
     let devices = reopen_std_handles();
+    // The console must decode our bytes as UTF-8 before anything is written: a non-UTF-8 OEM
+    // code page (866 on a Russian system) turns any non-ASCII character in a log field into
+    // mojibake, even though every message this program prints is ASCII.
+    select_utf8_code_page();
     // Colours only if the output device is a console that accepted VT sequences. A failure here
     // — an old console host, a redirected stream — means plain text, never a colour code.
     let ansi = enable_virtual_terminal();
@@ -637,6 +644,22 @@ fn attach_console() -> Console {
     Console {
         ansi,
         _devices: devices,
+    }
+}
+
+/// Switches the console to UTF-8 for both output and input.
+///
+/// `tracing` writes UTF-8, but a Windows console decodes bytes with its OEM code page unless
+/// told otherwise. That mismatch is what made non-ASCII text unreadable. A refusal is ignored:
+/// the worst case is the previous behaviour, never a failure.
+#[cfg(windows)]
+fn select_utf8_code_page() {
+    use windows::Win32::System::Console::{SetConsoleCP, SetConsoleOutputCP};
+
+    const CP_UTF8: u32 = 65001;
+    unsafe {
+        let _ = SetConsoleOutputCP(CP_UTF8);
+        let _ = SetConsoleCP(CP_UTF8);
     }
 }
 
@@ -830,7 +853,7 @@ mod tests {
         assert!(reported.observe(5, LogKind::StillPresent));
         assert!(
             !reported.observe_presence(5, true),
-            "the mutex is still there — nothing changed"
+            "the mutex is still there - nothing changed"
         );
         assert!(
             !reported.observe(5, LogKind::StillPresent),

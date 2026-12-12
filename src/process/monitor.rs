@@ -220,12 +220,15 @@ fn win32_code(err: &windows::core::Error) -> i32 {
 
 #[cfg(windows)]
 fn snapshot_error(operation: &'static str, err: &windows::core::Error) -> MonitorError {
-    MonitorError::snapshot(operation, win32_code(err), err.message())
+    // Only the numeric code is kept: `err.message()` goes through `FormatMessage`, which
+    // returns text in the operating system's display language and produced Cyrillic log lines
+    // on a Russian Windows. The code is locale-independent and is what a bug report needs.
+    MonitorError::snapshot(operation, win32_code(err))
 }
 
 #[cfg(windows)]
 fn process_error(pid: u32, operation: &'static str, err: &windows::core::Error) -> MonitorError {
-    MonitorError::process(pid, operation, win32_code(err), err.message())
+    MonitorError::process(pid, operation, win32_code(err))
 }
 
 #[cfg(all(test, not(windows)))]

@@ -27,6 +27,14 @@ pub const GAMES: &[GameConfig] = &[
         mutant_patterns: &["lgc_game_mtx", "lgc_running_games_mtx"],
         delay: Duration::from_millis(1500),
     },
+    // The launcher takes the same `wgc_*` lock as the client it starts, so it is listed with
+    // the same fragments. Both processes are tracked independently: whichever one is running
+    // gets its own task and its own handle-table pass.
+    GameConfig {
+        process_name: "engine_launcher.exe",
+        mutant_patterns: &["wgc_game_mtx", "wgc_running_games_mtx"],
+        delay: Duration::from_millis(1500),
+    },
 ];
 
 /// Poll interval used while at least one target instance is being tracked.
