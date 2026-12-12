@@ -3,7 +3,7 @@
 [Read this document in English](README_EN.md)
 
 Утилита для Windows, которая снимает блокировку запуска второго клиента игры
-World of Tanks, World of Tanks: HEAT, Мира Танков.
+World of Tanks, Мира Танков.
 
 ## Что делает
 
@@ -16,9 +16,8 @@ World of Tanks, World of Tanks: HEAT, Мира Танков.
 
 Поддерживаемые клиенты:
 
-`WorldOfTanks.exe`    - World of Tanks
-`Tanki.exe`           - Мир Танков
-`engine_launcher.exe` - World of Tanks: HEAT
+ - `WorldOfTanks.exe` - World of Tanks
+ - `Tanki.exe` - Мир Танков
 
 Пока клиент запущен, утилита периодически перепроверяет его: игра может создать
 объект позже или пересоздать его после закрытия, и тогда блокировка вернулась бы.
@@ -28,7 +27,7 @@ World of Tanks, World of Tanks: HEAT, Мира Танков.
 закрывает нужный handle.
 
 При работающей программе вы можете запускать несколько копий игры прямо из WGC и LGC.
-Программа никак не влияет на целостность клиента и не патчит его
+Программа никак не влияет на целостность клиента и не патчит его.
 
 ## Требования
 
@@ -43,10 +42,10 @@ World of Tanks, World of Tanks: HEAT, Мира Танков.
 Утилита запускается без флагов и работает в фоне: окно консоли не появляется,
 вывод никуда не пишется. Это обычный режим для повседневного использования.
 
-`another_wot_multistart.exe`           - Фоновый режим: без окна и без вывода
-`another_wot_multistart.exe --debug`   - Открывает консоль и печатает, что найдено и закрыто
-`another_wot_multistart.exe --help`    - Краткая справка
-`another_wot_multistart.exe --version` - Версия программы
+ - `another_wot_multistart.exe`           - Фоновый режим: без окна и без вывода
+ - `another_wot_multistart.exe --debug`   - Открывает консоль и печатает, что найдено и закрыто
+ - `another_wot_multistart.exe --help`    - Краткая справка
+ - `another_wot_multistart.exe --version` - Версия программы
 
 Фоновый процесс не имеет окна, поэтому закрывать его нужно через «Диспетчер
 задач» либо завершением сеанса.

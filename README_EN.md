@@ -3,7 +3,7 @@
 [Читать этот документ на русском](README.md)
 
 A Windows utility that removes the lock preventing a second game client from
-starting, for World of Tanks, World of Tanks: HEAT and Tanki Online (Мир Танков).
+starting, for World of Tanks and Tanki (Мир Танков).
 
 ## What it does
 
@@ -16,9 +16,8 @@ The lock is then gone and the second client starts in the usual way.
 
 Supported clients:
 
-`WorldOfTanks.exe`    - World of Tanks
-`Tanki.exe`           - Tanki Online (Мир Танков)
-`engine_launcher.exe` - World of Tanks: HEAT
+ - `WorldOfTanks.exe`    - World of Tanks
+ - `Tanki.exe`           - Tanki (Мир Танков)
 
 While a client is running, the utility keeps re-checking it: the game may create
 the object later, or re-create it after it was closed, and the lock would come
@@ -45,10 +44,10 @@ patch it.
 The utility is started without flags and runs in the background: no console
 window appears and nothing is printed. This is the normal mode for everyday use.
 
-`another_wot_multistart.exe`           - Background mode: no window, no output
-`another_wot_multistart.exe --debug`   - Opens a console and prints what was found and closed
-`another_wot_multistart.exe --help`    - Short usage help
-`another_wot_multistart.exe --version` - Program version
+ - `another_wot_multistart.exe`           - Background mode: no window, no output
+ - `another_wot_multistart.exe --debug`   - Opens a console and prints what was found and closed
+ - `another_wot_multistart.exe --help`    - Short usage help
+ - `another_wot_multistart.exe --version` - Program version
 
 A background process has no window, so it must be closed through Task Manager or
 by ending the session.

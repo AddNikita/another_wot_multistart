@@ -32,32 +32,19 @@ fn each_game_also_tracks_its_running_games_mutex() {
 }
 
 #[test]
-fn engine_launcher_is_tracked() {
-    let launcher = match_game(OsStr::new("engine_launcher.exe")).expect("launcher must match");
-    assert_eq!(launcher.process_name, "engine_launcher.exe");
-}
-
-#[test]
-fn engine_launcher_tracks_the_same_patterns_as_the_client() {
-    // The launcher takes the same `wgc_*` lock as the client it starts, so a difference here
-    // would leave one of the two processes with an unreachable lock.
-    let world_of_tanks = match_game(OsStr::new("WorldOfTanks.exe")).expect("configured");
-    let launcher = match_game(OsStr::new("engine_launcher.exe")).expect("configured");
-
-    assert_eq!(launcher.mutant_patterns, world_of_tanks.mutant_patterns);
-    assert_eq!(launcher.delay, world_of_tanks.delay);
-}
-
-#[test]
-fn engine_launcher_matches_regardless_of_case_and_path() {
-    assert!(match_game(OsStr::new("Engine_Launcher.EXE")).is_some());
-    assert!(match_game(OsStr::new(r"C:\Games\WoT\engine_launcher.exe")).is_some());
+fn engine_launcher_is_not_tracked() {
+    // World of Tanks: HEAT is guarded by an anti-cheat that blocks a second instance on its
+    // own, so closing its mutex would change nothing. Tracking it would only cost a
+    // handle-table snapshot on every retry.
+    assert!(match_game(OsStr::new("engine_launcher.exe")).is_none());
+    assert!(match_game(OsStr::new(r"C:\Games\HEAT\engine_launcher.exe")).is_none());
+    assert!(match_game(OsStr::new("Engine_Launcher.EXE")).is_none());
 }
 
 #[test]
 fn patterns_do_not_leak_between_clients() {
-    // `wgc_*` belongs to World of Tanks (and its launcher), `lgc_*` to Tanki; a mixed list
-    // would close the wrong client's lock if both were ever running.
+    // `wgc_*` belongs to World of Tanks, `lgc_*` to Tanki; a mixed list would close the
+    // wrong client's lock if both were ever running.
     let world_of_tanks = match_game(OsStr::new("WorldOfTanks.exe")).expect("configured");
     let tanki = match_game(OsStr::new("Tanki.exe")).expect("configured");
 
