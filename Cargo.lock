@@ -13,7 +13,7 @@ dependencies = [
 
 [[package]]
 name = "another_wot_multistart"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "embed-resource",
  "tracing",

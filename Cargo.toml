@@ -1,6 +1,6 @@
 [package]
 name = "another_wot_multistart"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.96"
 description = "Lifts the single-instance lock of World of Tanks and Tanki by closing the game's named mutex"
