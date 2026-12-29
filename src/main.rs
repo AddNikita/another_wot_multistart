@@ -37,7 +37,7 @@ use another_wot_multistart::process::{ProcessEvent, ProcessEventSource, ProcessS
 /// Two clients are expected; eight leaves room for a restart whose previous task is still
 /// finishing. The bound is not a tuning knob — it only keeps an unexpected burst of detected
 /// instances from creating an unbounded number of threads.
-const MAX_ACTIVE_TASKS: usize = 8;
+const MAX_ACTIVE_TASKS: usize = 100;
 
 /// Budget for one destroy pass, including its verification snapshot.
 ///
